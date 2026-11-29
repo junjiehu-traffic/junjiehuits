@@ -5,6 +5,7 @@ root.classList.add('js-ready');
 const themeToggle = document.querySelector('#theme-toggle');
 function updateTheme() {
   const dark = root.dataset.theme === 'dark';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
   themeToggle.setAttribute('aria-pressed', String(dark));
   themeToggle.setAttribute('aria-label', zh ? (dark ? '切换至浅色主题' : '切换至深色主题') : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
 }
@@ -17,22 +18,17 @@ themeToggle.addEventListener('click', () => {
 
 const menuToggle = document.querySelector('#menu-toggle');
 const menu = document.querySelector('#mobile-nav');
-function closeMenu() { menu.hidden = true; menuToggle.setAttribute('aria-expanded', 'false'); }
-menuToggle.addEventListener('click', () => { menu.hidden = !menu.hidden; menuToggle.setAttribute('aria-expanded', String(!menu.hidden)); });
+function setMenu(open) {
+  menu.hidden = !open;
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', zh ? (open ? '收起导航' : '展开导航') : (open ? 'Close navigation' : 'Open navigation'));
+}
+function closeMenu() { setMenu(false); }
+menuToggle.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
 document.addEventListener('click', e => { if (!e.target.closest('.site-header')) closeMenu(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); menuToggle.focus(); } });
 matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
-
-// Keep a tall desktop profile readable while scrolling long publication lists.
-const profile = document.querySelector('.profile');
-function positionProfile() {
-  const top = Math.min(document.querySelector('.site-header').offsetHeight + 28, innerHeight - profile.offsetHeight - 24);
-  profile.style.setProperty('--profile-top', `${top}px`);
-}
-new ResizeObserver(positionProfile).observe(profile);
-window.addEventListener('resize', positionProfile);
-positionProfile();
 
 // Both editions use identical paper IDs, topic IDs and filter semantics.
 const papers = [...document.querySelectorAll('.paper')];
@@ -46,7 +42,22 @@ const resultCount = document.querySelector('#result-count');
 const reset = document.querySelector('#reset-filters');
 let topic = 'all';
 const normalize = text => text.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
-const index = papers.map(paper => ({paper, text: normalize(paper.textContent)}));
+const index = publicationGroups.flatMap(group => {
+  const area = group.element.querySelector('h3').textContent;
+  return group.papers.map(paper => ({paper, text: normalize([area, paper.textContent, paper.dataset.citation].join(' '))}));
+});
+const languageLinks = [...document.querySelectorAll('.language-link')];
+function syncLanguageLinks() {
+  for (const link of languageLinks) {
+    const destination = new URL(link.href);
+    destination.search = '';
+    if (topic !== 'all') destination.searchParams.set('topic', topic);
+    if (year.value !== 'all') destination.searchParams.set('year', year.value);
+    if (search.value) destination.searchParams.set('q', search.value);
+    destination.hash = location.hash;
+    link.href = destination.href;
+  }
+}
 function applyFilters() {
   const terms = normalize(search.value).split(' ').filter(Boolean);
   let visible = 0;
@@ -71,12 +82,23 @@ function applyFilters() {
   if (topic !== 'all') url.searchParams.set('topic', topic);
   if (year.value !== 'all') url.searchParams.set('year', year.value);
   if (search.value) url.searchParams.set('q', search.value);
-  if (location.protocol !== 'file:') history.replaceState(null, '', url);
+  if (document.getElementById(url.hash.slice(1))?.closest('.paper[hidden], .publication-group[hidden]')) {
+    url.hash = 'publications';
+  }
+  if (location.protocol !== 'file:' && url.href !== location.href) history.replaceState(null, '', url);
+  syncLanguageLinks();
 }
-search.addEventListener('input', applyFilters);
-year.addEventListener('change', applyFilters);
-topicButtons.forEach(button => button.addEventListener('click', () => { topic = button.dataset.filter; applyFilters(); }));
-reset.addEventListener('click', () => { topic = 'all'; year.value = 'all'; search.value = ''; applyFilters(); search.focus(); });
+const catalogue = document.querySelector('#publications');
+const catalogueAside = document.querySelector('.catalogue-aside');
+function filterFromTools() {
+  const railIsPinned = getComputedStyle(catalogueAside).position === 'sticky' && catalogue.getBoundingClientRect().top < 0;
+  applyFilters();
+  if (railIsPinned) catalogue.scrollIntoView({behavior: 'instant'});
+}
+search.addEventListener('input', filterFromTools);
+year.addEventListener('change', filterFromTools);
+topicButtons.forEach(button => button.addEventListener('click', () => { topic = button.dataset.filter; filterFromTools(); }));
+reset.addEventListener('click', () => { topic = 'all'; year.value = 'all'; search.value = ''; filterFromTools(); search.focus(); });
 document.querySelectorAll('[data-research]').forEach(link => link.addEventListener('click', () => {
   // Research cards navigate the full grouped list, including after a filtered search.
   topic = 'all'; year.value = 'all'; search.value = ''; applyFilters();
@@ -86,14 +108,7 @@ if (topicButtons.some(button => button.dataset.filter === params.get('topic'))) 
 if ([...year.options].some(option => option.value === params.get('year'))) year.value = params.get('year');
 search.value = params.get('q') || '';
 applyFilters();
-document.querySelectorAll('.language-link').forEach(link => link.addEventListener('click', () => {
-  const destination = new URL(link.getAttribute('href'), location.href);
-  if (topic !== 'all') destination.searchParams.set('topic', topic);
-  if (year.value !== 'all') destination.searchParams.set('year', year.value);
-  if (search.value) destination.searchParams.set('q', search.value);
-  destination.hash = location.hash;
-  link.href = destination.pathname + destination.search + destination.hash;
-}));
+window.addEventListener('hashchange', syncLanguageLinks);
 
 // Native dialogs supply keyboard focus containment and Escape handling.
 const paperDialog = document.querySelector('#paper-dialog');
@@ -131,7 +146,11 @@ function showPaper(paper, trigger) {
   }
   const actions = paper.querySelector('.paper-actions').cloneNode(true);
   actions.querySelector('.copy-citation').addEventListener('click', event => copyCitation(paper, event.currentTarget));
-  body.append(actions, paper.querySelector('.detail-content').cloneNode(true));
+  const overview = paper.querySelector('.detail-content').cloneNode(true);
+  const overviewHeading = document.createElement('h3');
+  overviewHeading.textContent = overview.querySelector('h5').textContent;
+  overview.querySelector('h5').replaceWith(overviewHeading);
+  body.append(actions, overview);
   openDialog(paperDialog, trigger);
 }
 papers.forEach(paper => {
@@ -151,9 +170,9 @@ async function copyCitation(paper, button) {
   const text = paper.dataset.citation;
   try {
     await navigator.clipboard.writeText(text);
-    const label = button.innerHTML;
+    if (!button.dataset.label) button.dataset.label = button.innerHTML;
     button.textContent = zh ? '引用已复制' : 'Citation copied';
-    setTimeout(() => { button.innerHTML = label; }, 2400);
+    setTimeout(() => { if (button.isConnected) button.innerHTML = button.dataset.label; }, 2400);
     toast(zh ? '引用已复制' : 'Citation copied');
   } catch (_) {
     // Allow manual copying when file:// or browser policy blocks the clipboard.
@@ -167,8 +186,8 @@ async function copyCitation(paper, button) {
     toast(zh ? '请选中并复制下方引用。' : 'Select and copy the citation below.');
   }
 }
-const anchors = [...document.querySelectorAll('.desktop-nav a')];
-const sections = anchors.map(a => document.querySelector(a.getAttribute('href')));
+const anchors = [...document.querySelectorAll('.desktop-nav a, .mobile-nav a')];
+const sections = [...document.querySelectorAll('main > section[id]')];
 const back = document.querySelector('.back-to-top');
 let scrolling = false;
 function updateScroll() {
