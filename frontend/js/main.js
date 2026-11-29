@@ -78,7 +78,8 @@ year.addEventListener('change', applyFilters);
 topicButtons.forEach(button => button.addEventListener('click', () => { topic = button.dataset.filter; applyFilters(); }));
 reset.addEventListener('click', () => { topic = 'all'; year.value = 'all'; search.value = ''; applyFilters(); search.focus(); });
 document.querySelectorAll('[data-research]').forEach(link => link.addEventListener('click', () => {
-  topic = link.dataset.research; year.value = 'all'; search.value = ''; applyFilters();
+  // Research cards navigate the full grouped list, including after a filtered search.
+  topic = 'all'; year.value = 'all'; search.value = ''; applyFilters();
 }));
 const params = new URLSearchParams(location.search);
 if (topicButtons.some(button => button.dataset.filter === params.get('topic'))) topic = params.get('topic');

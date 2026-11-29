@@ -25,6 +25,7 @@ UI = {
         'close': 'Close', 'top': 'Back to top', 'view': 'Explore papers', 'all': 'All research', 'year': 'Year', 'all_years': 'All years',
         'search': 'Search publications', 'placeholder': 'Search title, author, journal or keyword…', 'reset': 'Reset filters',
         'result': 'Showing all {count} publications', 'empty': 'No publications match your filters.',
+        'browse_papers': 'Browse publications', 'research_contents': 'Research areas', 'paper_count': '{count} publications',
         'order_note': 'Grouped by research area, with publications listed newest first within each group.',
         'note': '* Corresponding author. Years follow the assigned journal issue; online-first status is shown separately. Abstract-based schematics are labeled.',
         'preview': 'Research overview', 'contribution': 'Research summary', 'figure': 'Research figure', 'original': 'Open full-size figure',
@@ -55,6 +56,7 @@ UI = {
         'close': '关闭', 'top': '返回顶部', 'view': '查看相关论文', 'all': '全部方向', 'year': '年份', 'all_years': '全部年份',
         'search': '检索学术论文', 'placeholder': '搜索论文标题、作者、期刊或关键词…', 'reset': '重置筛选',
         'result': '显示全部 {count} 篇论文', 'empty': '没有符合当前筛选条件的论文。',
+        'browse_papers': '浏览研究论文', 'research_contents': '研究方向', 'paper_count': '{count} 篇论文',
         'order_note': '按研究方向分组展示，每组内按发表年份倒序排列。',
         'note': '* 通讯作者。年份按正式卷期列示，在线预发表另行注明；依据摘要绘制的图示均有标注。',
         'preview': '研究概览', 'contribution': '研究概述', 'figure': '研究图示', 'original': '查看完整图示',
@@ -134,7 +136,7 @@ def build(lang):
     desc = ' '.join(unescape(re.sub('<[^>]+>', '', d['bio_html'])).split())
     nav = ''.join(f'<a href="#{key}">{u[key]}</a>' for key in ('about','news','research','publications','experience','honors'))
     nav_mobile = nav + f'<a href="{u["other_page"]}" hreflang="{u["lang_code"]}" class="language-link">{u["lang"]}</a>'
-    topics = ''.join(f'<a class="research-item" href="#publications" data-research="{i}"><span class="research-index">0{i+1}</span><div><h3>{escape(title)}</h3><p>{u["topic_desc"][i]}</p><span class="research-link">{u["view"]} {icon("arrow")}</span></div></a>' for i,title in enumerate(d['topics']))
+    topics = ''.join(f'<a class="research-item" href="#publication-group-{i}" data-research="{i}"><span class="research-index">0{i+1}</span><div><h3>{escape(title)}</h3><p>{u["topic_desc"][i]}</p><span class="research-link">{u["paper_count"].format(count=sum(p["topic"] == i for p in d["publications"]))} {icon("arrow")}</span></div></a>' for i,title in enumerate(d['topics']))
     count = len(d['publications'])
     years = ''.join(f'<option>{year}</option>' for year in sorted({p['year'] for p in d['publications']}, reverse=True))
     filters = f'<button type="button" data-filter="all" aria-pressed="true">{u["all"]}<span>{count}</span></button>'
@@ -147,7 +149,7 @@ def build(lang):
         group_count = f'{len(entries)} publications' if lang == 'en' else f'{len(entries)} 篇论文'
         group_papers = ''.join(paper(p, u, d['topics']) for p in entries)
         groups.append(f'''<section class="publication-group" id="publication-group-{i}" data-group="{i}" aria-labelledby="publication-group-title-{i}">
-          <div class="publication-group-heading"><h3 id="publication-group-title-{i}"><span class="publication-group-index" aria-hidden="true">{i+1:02}</span>{escape(title)}</h3><span class="publication-group-count">{group_count}</span></div>
+          <div class="publication-group-heading"><h3 id="publication-group-title-{i}"><span class="publication-group-index" aria-hidden="true">{i+1:02}</span>{escape(title)}</h3><div class="publication-group-meta"><span class="publication-group-count">{group_count}</span><a class="group-return" href="#research">{u['research_contents']} <span aria-hidden="true">↑</span></a></div></div>
           <div class="publication-group-papers">{group_papers}</div>
         </section>''')
     pubs = ''.join(groups)
@@ -188,7 +190,7 @@ def build(lang):
     <a class="profile-email" href="mailto:junjiehuits@gmail.com">junjiehuits@gmail.com</a><p class="last-updated">{u['updated']}<time datetime="{DATA['updated']}">{u['date']}</time></p></div>
   </aside>
   <main id="main">
-    <section id="about" aria-labelledby="about-title" class="about-section"><p class="eyebrow">{u['eyebrow']}</p><h2 id="about-title">{u['intro']}</h2><div class="biography"><p>{d['bio_html']}</p></div><div class="affiliation">{d['affiliation_html']}</div></section>
+    <section id="about" aria-labelledby="about-title" class="about-section"><p class="eyebrow">{u['eyebrow']}</p><h2 id="about-title">{u['intro']}</h2><div class="biography"><p>{d['bio_html']}</p></div><a class="browse-publications" href="#publications">{u['browse_papers']} {icon('arrow')}</a><div class="affiliation">{d['affiliation_html']}</div></section>
     <section id="news" aria-labelledby="heading-news">{heading('news','01',u)}<ol class="news-list"><li><time datetime="2026-10">2026.10</time><p>{u['news_honor']}</p></li><li><time datetime="2026">2026</time><p>{u['news_phd']}</p></li><li><time datetime="2026">2026</time><p>{u['news_grad']}</p></li></ol></section>
     <section id="research" aria-labelledby="heading-research">{heading('research','02',u)}<div class="research-grid">{topics}</div></section>
     <section id="publications" aria-labelledby="heading-publications">{heading('publications','03',u,f'<span class="section-count">{count}</span>')}
