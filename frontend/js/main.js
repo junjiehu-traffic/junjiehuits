@@ -14,6 +14,7 @@ themeToggle.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch (_) { /* Optional preference. */ }
   updateTheme();
+  document.dispatchEvent(new Event('themechange'));
 });
 
 const menuToggle = document.querySelector('#menu-toggle');
@@ -151,11 +152,9 @@ function showPaper(paper, trigger) {
   title.id = 'dialog-paper-title';
   paperDialog.setAttribute('aria-labelledby', title.id);
   title.textContent = paper.querySelector('.paper-title').textContent;
-  body.append(paper.querySelector('.paper-venue').cloneNode(true), title, paper.querySelector('.paper-authors').cloneNode(true));
-  for (const selector of ['.paper-bibliographic', '.paper-status']) {
-    const element = paper.querySelector(selector);
-    if (element) body.append(element.cloneNode(true));
-  }
+  const venue = paper.querySelector('.paper-venue').cloneNode(true);
+  venue.prepend(`${paper.dataset.year}, `);
+  body.append(title, paper.querySelector('.paper-authors').cloneNode(true), venue);
   const actions = paper.querySelector('.paper-actions').cloneNode(true);
   actions.querySelector('.copy-citation').addEventListener('click', event => copyCitation(paper, event.currentTarget));
   const overview = paper.querySelector('.detail-content').cloneNode(true);
@@ -199,7 +198,7 @@ async function copyCitation(paper, button) {
     toast(zh ? '引用已复制' : 'Citation copied');
   } catch (_) {
     // Allow manual copying when file:// or browser policy blocks the clipboard.
-    const parent = button.closest('.dialog-body') || paper.querySelector('.paper-content');
+    const parent = button.closest('.dialog-body') || paper.querySelector('.paper-body');
     let field = parent.querySelector('.citation-fallback');
     if (!field) {
       field = document.createElement('textarea'); field.className = 'citation-fallback'; field.readOnly = true;

@@ -18,12 +18,22 @@ python -m http.server 8765 --directory frontend
 - 双语论文、简介、经历和既有荣誉：frontend/data/content.json。
 - 更新日期：同一 JSON 中的 updated 字段；这是内容更新日期，不是访问当天日期。
 - 双语界面文字、研究方向介绍和动态：scripts/build.py 的 UI 字典。
-- 样式：frontend/css/style.css；交互：frontend/js/main.js。
+- 样式：frontend/css/style.css；交互：frontend/js/main.js；首屏时空图：frontend/js/waves.js。
+- 字体：frontend/fonts。中文标题字体只收录了现有标题用字，新增标题里的生字会自动改用系统字体。
+- 吞波者：frontend/projects/jam-absorber/index.html（中文）与 index_en.html（英文），各为一个可离线运行的文件，更新时直接覆盖。
 - 肖像和大幅论文图示的列表预览位于 `frontend/images/previews/`。同名论文缩略图使用 JPG，研究概览从论文数据指定的原图路径读取。
 - 修改内容后运行 python scripts/build.py，同时重新生成两种语言的静态 HTML。
 - 保留 frontend 路径，以兼容现有公开 URL。发布时将完整文件树提交至原仓库 main 分支，继续使用其现有 GitHub Pages 配置。
 
-## 本次改版
+## 2026-12-23 改版
+
+- 首屏改为一张可以操作的时空图。车辆轨迹由 IDM 跟驰模型在浏览器里实时算出：一辆车急刹 4 秒，停车波沿后方车流向后传；后方第 7 辆（蓝车）提前减速 10 秒，波就传不下去。右侧数字是图中范围内车速低于 20 km/h 的累计车·秒。点图可以换一辆车急刹。减少动画偏好开启时直接显示结果；未启用 JavaScript 时不显示此图。
+- 配色取自时空图：畅行灰蓝、减速琥珀、停住为红，链接与按钮用路牌蓝。拉丁字体改用自带的 Barlow，中文标题用 Noto Sans CJK SC 子集，不同系统上观感一致。
+- 四个研究方向各配一张小图，由 scripts/area_figures.js 生成；论文条目改为“年份｜题目、作者、期刊、操作”两栏；动态与经历统一为“时间｜内容”两栏。
+- 吞波者更新至 12.0，中英文主页分别打开对应语言的版本，并换用新的实机画面。
+- 论文、简介、经历与荣誉的数据未改动。
+
+## 2026-11 改版
 
 - 参考 [Anleeno Academic](https://github.com/Anleeno/anleeno-academic) 的双栏结构、淡紫色调、论文图文条目和时间线，使用独立静态实现；未复用参考作者的照片、身份信息、论文或品牌素材。
 - 中英文同步新增：2026 年 10 月入选中国科协青年科技人才培育工程博士生专项计划。入选事实与月份来自网站所有者本次提供的信息；未将官方计划管理办法当作个人入选公示。
