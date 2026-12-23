@@ -1,4 +1,4 @@
-"""Build both static language editions. Python 3, no third-party dependencies."""
+"""Build both static language editions using DOI and external article links."""
 from pathlib import Path
 from html import escape, unescape
 from datetime import date
@@ -9,12 +9,24 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'frontend/data/content.json').read_text(encoding='utf-8'))
 UPDATED = date.fromisoformat(DATA['updated'])
 BASE = 'https://junjiehu-traffic.github.io/junjiehuits/frontend/'
-CAST = 'https://www.cast.org.cn/rc2/fwyfz/zgkxqnkjrcpygc/bsszxjh/xgtz/art/2026/art_552cec3bc26248d1a475b98727df804f.html'
+SCHOLAR = 'https://scholar.google.com/citations?user=inxYJLEAAAAJ&hl=en'
+ASSETS = (
+    'favicon.svg', 'profile-anime.png', 'images/previews/portrait-320.jpg',
+    'images/previews/portrait-640.jpg', 'wechat.jpg', 'JunjieHu_CV.pdf',
+    'css/style.css', 'js/main.js', 'js/theme.js', 'data/content.json',
+    'projects/jam-absorber/index.html', 'projects/jam-absorber/preview.jpg',
+)
 UI = {
     'en': {
         'name': 'Junjie Hu', 'other': '胡俊杰', 'title': 'Junjie Hu | Transportation Research · Tsinghua University',
         'about': 'About', 'news': 'News', 'research': 'Research', 'publications': 'Publications', 'experience': 'Experience', 'honors': 'Honors',
-        'role': 'Ph.D. Student', 'university': 'Tsinghua University', 'department': 'Department of Civil Engineering',
+        'projects': 'Personal projects', 'project_nav': 'Projects',
+        'project_title': 'Jam Absorber', 'project_alt': 'A blue car approaches slower traffic on an elevated road in Jam Absorber.',
+        'project_body': 'What happens if you slow down before reaching a traffic jam? Drive the blue car, then compare the traffic behind you with a simulation in which you never intervened.',
+        'launch': 'Try Jam Absorber', 'project_language': 'Chinese interface',
+        'project_help': 'Allow a little time for the scene to load. Select <span lang="zh-CN">开始</span> to start. Press P to pause or Esc to return to the menu.',
+        'new_tab': 'opens in a new tab',
+        'external': {'publisher': 'Publisher PDF (access may be required)', 'preprint': 'SSRN preprint PDF', 'author_site': 'PDF on co-author’s site'},
         'eyebrow': 'Transportation research', 'profile_label': 'Academic profile',
         'updated': 'Last updated', 'date': UPDATED.strftime('%B %d, %Y').replace(' 0', ' '),
         'lang': '中文', 'lang_code': 'zh-CN', 'other_page': 'index_cn.html',
@@ -26,8 +38,8 @@ UI = {
         'result': 'Showing all {count} publications', 'empty': 'No publications match your filters.',
         'browse_papers': 'Browse publications', 'research_contents': 'Research areas', 'paper_count': '{count} publications',
         'order_note': 'Newest first within each research area.',
-        'note': '* Corresponding author. Years follow the journal issue. PDF availability may depend on publisher access.',
-        'preview': 'Research overview', 'contribution': 'Research summary', 'figure': 'Research figure', 'original': 'Open full-size figure',
+        'note': '* Corresponding author. Years follow journal issues where available. External publisher links may require a subscription.',
+        'preview': 'Research overview', 'contribution': 'Research summary',
         'paper': 'Paper', 'cite': 'Copy citation', 'copied': 'Citation copied', 'copy_failed': 'Select and copy the citation below.',
         'honor_label': 'Selected · October 2026',
         'honor': 'CAST Young Science and Technology Talent Cultivation Program',
@@ -37,14 +49,20 @@ UI = {
         'news_phd': 'Began Ph.D. studies in the <strong>Department of Civil Engineering, Tsinghua University</strong>, advised by Prof. Ruimin Li.',
         'news_grad': 'Named an <strong>Outstanding Graduate of Hunan Province</strong>.',
         'topics_short': ['Traffic modeling', 'Traffic safety', 'Driving behavior', 'Other explorations'],
-        'topic_desc': ['Reconstructing traffic states from sparse observations and predicting regional crash risk.', 'Studying traffic conflicts, crash injuries and vehicle damage using trajectory and crash records.', 'Using vehicle trajectories to study car-following responses and differences in driving style.', 'Exploring road-network structure, regionalization and public electric-vehicle charging.'],
+        'topic_desc': ['Reconstructing traffic states from sparse observations and predicting regional crash risk.', 'Studying traffic conflicts, crash severity and how crash-risk predictions transfer across cities.', 'Using vehicle trajectories to study car-following responses and differences in driving style.', 'Studying road networks, traffic signal control and public electric vehicle charging.'],
         'contact': 'Contact', 'contact_text': 'For questions about my papers or research collaborations, email me.',
         'footer': 'Transportation research · Tsinghua University', 'inspired': 'Design inspiration',
     },
     'zh': {
         'name': '胡俊杰', 'other': 'Junjie Hu', 'title': '胡俊杰 | 交通运输研究 · 清华大学',
         'about': '关于', 'news': '动态', 'research': '研究', 'publications': '论文', 'experience': '经历', 'honors': '荣誉',
-        'role': '博士研究生', 'university': '清华大学', 'department': '土木工程系',
+        'projects': '个人尝试', 'project_nav': '个人尝试',
+        'project_title': '吞波者', 'project_alt': '吞波者模拟画面，蓝色小车驶近高架路上缓行的车流。',
+        'project_body': '前车急刹，如果你提前减速，堵车还会往后传吗？试着驾驶蓝色小车，再和没有干预的车流对比，看看后面的车少停了多久。',
+        'launch': '体验吞波者', 'project_language': '中文界面',
+        'project_help': '首次加载可能需要十几秒。点击“开始”进入场景，按 P 暂停，按 Esc 返回选关。',
+        'new_tab': '在新标签页打开',
+        'external': {'publisher': '出版社 PDF（可能需机构权限或付费）', 'preprint': 'SSRN 预印本 PDF', 'author_site': '合著者网站 PDF'},
         'eyebrow': '交通运输研究', 'profile_label': '学术主页',
         'updated': '最近更新', 'date': f'{UPDATED.year}年{UPDATED.month}月{UPDATED.day}日',
         'lang': 'English', 'lang_code': 'en', 'other_page': 'index.html',
@@ -56,8 +74,8 @@ UI = {
         'result': '显示全部 {count} 篇论文', 'empty': '没有符合当前筛选条件的论文。',
         'browse_papers': '浏览研究论文', 'research_contents': '研究方向', 'paper_count': '{count} 篇论文',
         'order_note': '各研究方向内按发表年份倒序展示。',
-        'note': '* 表示通讯作者。年份按正式卷期列示。PDF 的获取可能受出版商访问权限限制。',
-        'preview': '研究概览', 'contribution': '研究概述', 'figure': '研究图示', 'original': '查看完整图示',
+        'note': '* 表示通讯作者。已有卷期的论文按卷期年份列示。出版社外链可能需要访问权限。',
+        'preview': '研究概览', 'contribution': '研究概述',
         'paper': '论文链接', 'cite': '复制引用', 'copied': '引用已复制', 'copy_failed': '请选中并复制下方引用。',
         'honor_label': '2026年10月 · 入选',
         'honor': '中国科协青年科技人才培育工程', 'honor_sub': '博士生专项计划',
@@ -66,7 +84,7 @@ UI = {
         'news_phd': '进入<strong>清华大学土木工程系</strong>攻读博士学位，师从李瑞敏教授。',
         'news_grad': '获评<strong>湖南省优秀毕业生</strong>。',
         'topics_short': ['交通时空数据建模', '交通安全', '驾驶行为', '其他研究尝试'],
-        'topic_desc': ['从稀疏观测重构交通状态，预测区域事故风险，分析事故的时空关联。', '利用车辆轨迹与事故记录，研究交通冲突、人员伤害及车辆损伤程度。', '从车辆轨迹分析驾驶人如何跟驰、调整车速，以及驾驶风格有何差异。', '探索道路网络形态、路网动态分区与公共电动汽车充电行为。'],
+        'topic_desc': ['从稀疏观测重构交通状态，预测区域事故风险，分析事故的时空关联。', '研究交通冲突、人员伤害及车辆损伤程度，探索事故风险预测的跨城市迁移。', '从车辆轨迹分析驾驶人如何跟驰、调整车速，以及驾驶风格有何差异。', '探索道路网络形态、路网动态分区、交通信号控制与公共电动汽车充电行为。'],
         'contact': '学术交流', 'contact_text': '欢迎来信讨论论文或研究合作。',
         'footer': '交通运输研究 · 清华大学', 'inspired': '设计参考',
     }
@@ -96,51 +114,44 @@ def heading(key, u, extra=''):
     return f'<div class="section-heading"><h2 id="heading-{key}">{label}</h2>{extra}</div>'
 
 def paper(p, u):
-    authors = escape(p['authors'])
-    # The original page explicitly marks this person in bold; preserve those positions.
-    if p['id'] == 14:
-        authors = authors.replace('Hu, J.', '<strong>Hu, J.</strong>')
-    else:
-        authors = authors.replace('Hu, J.', '<strong>Hu, J.</strong>', 1)
-    figure = ''
-    thumbnail = ''
-    if False:
-        source = p.get('figure_source', '')
-        source_link = f' <a href="{escape(source)}" target="_blank" rel="noopener">{"Source" if u["name"] == "Junjie Hu" else "来源"}</a>' if source.startswith('https:') else ''
-        label = ('Research schematic' if u['name'] == 'Junjie Hu' else '研究示意图') if p.get('figure_kind') == 'schematic' else u['figure']
-        figure = f'<figure><a href="{p["image"]}" target="_blank" rel="noopener" title="{u["original"]}"><img src="{p["image"]}" alt="{escape(p["image_alt"])}" loading="lazy"></a><figcaption>{escape(p["caption"])}{source_link}</figcaption></figure>'
-        preview = Path('images/previews') / (Path(p['image']).stem + '.jpg')
-        thumbnail_src = preview.as_posix() if (ROOT / 'frontend' / preview).is_file() else p['image']
-        thumbnail = f'<a class="paper-thumbnail" href="{p["image"]}" data-preview="{p["id"]}" aria-label="{escape(p["title"])} · {label}"><img src="{thumbnail_src}" alt="{escape(p["image_alt"])}" loading="lazy" decoding="async"><span>{label} {icon("arrow")}</span></a>'
-    link = f'<a href="{escape(p["url"])}" target="_blank" rel="noopener">{icon("link")}{u["paper"]}</a>' if p['url'] else ''
-    pdf_url = p.get('pdf_url') or (('https://www.tandfonline.com/doi/pdf/' + p.get('doi', '')) if p.get('doi', '').startswith('10.1080/') else ('https://journals.sagepub.com/doi/pdf/' + p.get('doi', '')) if p.get('doi', '').startswith('10.1177/') else ''); pdf_label = p.get('pdf_label') or ('Publisher PDF (access may be required)' if u['name'] == 'Junjie Hu' else '出版商 PDF（可能需要权限）'); link += f'<a href="{escape(pdf_url)}" target="_blank" rel="noopener">{escape(pdf_label)}</a>' if pdf_url else ''
+    title = escape(p['title'])
+    byline = p.get('full_authors', p['authors'])
+    name = 'Junjie Hu' if 'full_authors' in p else 'Hu, J.'
+    marker = '*' if p.get('corresponding') else ''
+    authors = escape(byline).replace(name, f'<strong>{name}</strong>{marker}', 1)
+    link = f'<a class="doi" href="{escape(p["url"])}" target="_blank" rel="noopener" aria-label="DOI · {title}">{icon("link")}DOI</a>'
+    external = DATA['pdf_links'].get(p['doi'])
+    if external:
+        label = u['external'][external['type']]
+        link += f'<a class="external-pdf" href="{escape(external["url"])}" target="_blank" rel="noopener" aria-label="{label} · {title}">{icon("file")}{label}</a>'
     issue = p.get('issue', '')
     volume = p.get('volume', '') + ((f', {issue}' if issue.startswith('Part ') else f'({issue})') if issue else '')
     locator = ', '.join(x for x in [volume, p.get('page', '')] if x)
     bibliographic = f'<p class="paper-bibliographic">{escape(locator)}</p>' if locator else ''
     status = f'<p class="paper-status">{escape(p["status"])}</p>' if p.get('status') else ''
-    citation = f'{p["authors"]} ({p["year"]}). {p["title"].rstrip(".")}. {p["journal"]}' + (f', {locator}' if locator else '') + f'. {p["url"]}'
+    citation = f'{p["authors"].replace("*", "")} ({p["year"]}). {p["title"].rstrip(".")}. {p["journal"]}' + (f', {locator}' if locator else '') + f'. {p["url"]}'
     summary_body = f"<h5>{u['contribution']}</h5><p>{p['contribution_html']}</p>" if p.get('contribution_html') else ''
-    details = f"""<details class="paper-details"><summary>{u['preview']} {icon('arrow')}</summary><div class="detail-content">{summary_body}{figure}</div></details>""" if summary_body else ''
+    details = f"""<details class="paper-details"><summary>{u['preview']} {icon('arrow')}</summary><div class="detail-content">{summary_body}</div></details>""" if summary_body else ''
     return f'''<article class="paper" id="paper-{p['id']}" data-topic="{p['topic']}" data-year="{p['year']}" data-citation="{escape(citation)}">
       <header class="paper-heading">
-        <div class="paper-venue"><time datetime="{p['year']}">{p['year']}</time><span>{escape(p['journal'])}</span></div>
-        <h4 class="paper-title"><a href="{escape(p['url'])}" target="_blank" rel="noopener">{escape(p['title'])}</a></h4>
+        <div class="paper-venue" lang="en"><time datetime="{p['year']}">{p['year']}</time><span>{escape(p['journal'])}</span></div>
+        <h4 class="paper-title" lang="en"><a href="{escape(p['url'])}" target="_blank" rel="noopener">{escape(p['title'])}</a></h4>
       </header>
       <div class="paper-content">
-        <p class="paper-authors">{authors}</p>
+        <p class="paper-authors" lang="en">{authors}</p>
         {bibliographic}{status}
         <div class="paper-controls">
           {details}
-          <div class="paper-actions">{link}<button class="copy-citation enhanced" type="button">{icon('copy')}{u['cite']}</button></div>
+          <div class="paper-actions">{link}<button class="copy-citation enhanced" type="button" aria-label="{u['cite']} · {title}">{icon('copy')}{u['cite']}</button></div>
         </div>
-      </div>{thumbnail}</article>'''
+      </div></article>'''
 
 def build(lang):
     u, d = UI[lang], DATA['languages'][lang]
     html_lang, filename = ('en', 'index.html') if lang == 'en' else ('zh-CN', 'index_cn.html')
     desc = ' '.join(unescape(re.sub('<[^>]+>', '', d['bio_html'])).split())
-    nav = ''.join(f'<a href="#{key}">{u[key]}</a>' for key in ('about', 'research', 'publications', 'news', 'experience', 'honors'))
+    nav_keys = ('about', 'research', 'publications', 'news', 'experience', 'honors', 'projects')
+    nav = ''.join(f'<a href="#{key}">{u["project_nav"] if key == "projects" else u[key]}</a>' for key in nav_keys)
     count = len(d['publications'])
     years = ''.join(f'<option>{year}</option>' for year in sorted({p['year'] for p in d['publications']}, reverse=True))
     filters = f'<button type="button" data-filter="all" aria-pressed="true">{u["all"]}<span>{count}</span></button>'
@@ -160,7 +171,7 @@ def build(lang):
         </section>''')
     pubs = ''.join(groups)
     honors = d['honors_html'].replace('<h3>Scholarships</h3>', '<h3>Scholarships &amp; distinctions</h3>').replace('<h3>奖学金</h3>', '<h3>奖学金与综合荣誉</h3>')
-    person = {'@context':'https://schema.org','@type':'Person','name':'Junjie Hu','alternateName':'胡俊杰','url':BASE,'image':BASE+'profile-anime.png','jobTitle':'Ph.D. Student','affiliation':{'@type':'CollegeOrUniversity','name':'Tsinghua University'},'sameAs':['https://scholar.google.com/citations?user=inxYJLEAAAAJ','https://github.com/junjiehu-traffic']}
+    person = {'@context':'https://schema.org','@type':'Person','name':'Junjie Hu','alternateName':'胡俊杰','url':BASE,'image':BASE+'profile-anime.png','jobTitle':'Ph.D. Student','affiliation':{'@type':'CollegeOrUniversity','name':'Tsinghua University'},'sameAs':[SCHOLAR,'https://github.com/junjiehu-traffic']}
     page = f'''<!DOCTYPE html>
 <html lang="{html_lang}">
 <head>
@@ -191,7 +202,7 @@ def build(lang):
   </div>
 </div><nav id="mobile-nav" class="mobile-nav" aria-label="{u['nav']}" hidden>{nav}</nav>
 <noscript><nav class="fallback-nav" aria-label="{u['nav']}">{nav}</nav></noscript></header>
-<main id="main" class="page-layout">
+<main id="main" class="page-layout" tabindex="-1">
   <section id="about" class="profile-hero" aria-labelledby="about-title">
     <div class="hero-heading">
       <p class="eyebrow">{u['eyebrow']}</p>
@@ -206,7 +217,7 @@ def build(lang):
         <a class="cv-link" href="JunjieHu_CV.pdf" target="_blank" rel="noopener">{icon('file')}{u['cv']}</a>
       </div>
       <div class="social-links">
-        <a href="https://scholar.google.com/citations?hl={'en' if lang == 'en' else 'zh-CN'}&amp;user=inxYJLEAAAAJ" target="_blank" rel="noopener">{icon('scholar')}{u['scholar']}</a>
+        <a href="{escape(SCHOLAR)}" target="_blank" rel="noopener">{icon('scholar')}{u['scholar']}</a>
         <a href="https://github.com/junjiehu-traffic" target="_blank" rel="noopener">{icon('github')}GitHub</a>
         <a href="mailto:junjiehuits@gmail.com">{icon('mail')}{u['email']}</a>
         <a href="wechat.jpg" class="wechat-link">{icon('chat')}{u['wechat']}</a>
@@ -237,18 +248,67 @@ def build(lang):
   </section>
   <section id="experience" class="archive-section" aria-labelledby="heading-experience">{heading('experience',u)}<div class="experience-list">{d['experience_html']}</div></section>
   <section id="honors" class="archive-section" aria-labelledby="heading-honors">{heading('honors',u)}<div class="honors-grid">{honors}</div></section>
+  <section id="projects" aria-labelledby="heading-projects">{heading('projects',u)}
+    <article class="project">
+      <img class="project-shot" src="projects/jam-absorber/preview.jpg" alt="{u['project_alt']}" width="1056" height="594" loading="lazy" decoding="async">
+      <div class="project-info">
+        <h3>{u['project_title']} <span lang="{u['lang_code']}">{'吞波者' if lang == 'en' else 'Jam Absorber'} 10.0</span></h3>
+        <p>{u['project_body']}</p>
+        <div class="project-action">
+          <a class="project-launch" href="projects/jam-absorber/index.html" hreflang="zh-CN" target="_blank" rel="noopener" aria-describedby="game-help">{u['launch']}{icon('link')}<span class="sr-only"> ({u['new_tab']})</span></a>
+          <span>{u['project_language']}</span>
+        </div>
+        <p id="game-help">{u['project_help']}</p>
+      </div>
+    </article>
+  </section>
   <section class="contact-section" aria-labelledby="contact-title"><div><h2 id="contact-title">{u['contact']}</h2><p>{u['contact_text']}</p></div><a href="mailto:junjiehuits@gmail.com">junjiehuits@gmail.com {icon('arrow')}</a></section>
 </main>
 <footer><div><p>© {UPDATED.year} {u['name']}<span>{u['footer']}</span></p><p>{u['updated']} <time datetime="{DATA['updated']}">{u['date']}</time> · <a href="https://github.com/Anleeno/anleeno-academic" target="_blank" rel="noopener">{u['inspired']}</a></p></div></footer>
-<dialog id="paper-dialog" aria-labelledby="dialog-paper-title"><div class="dialog-top"><span>{u['preview']}</span><button class="icon-button dialog-close" aria-label="{u['close']}">{icon('close')}</button></div><div class="dialog-body"></div></dialog>
+<dialog id="paper-dialog" aria-label="{u['preview']}"><div class="dialog-top"><span>{u['preview']}</span><button class="icon-button dialog-close" aria-label="{u['close']}">{icon('close')}</button></div><div class="dialog-body"></div></dialog>
 <dialog id="wechat-dialog" aria-labelledby="wechat-title"><div class="dialog-top"><h2 id="wechat-title">{u['wechat_title']}</h2><button class="icon-button dialog-close" aria-label="{u['close']}">{icon('close')}</button></div><div class="wechat-body"><img src="wechat.jpg" alt="{u['wechat_title']}" width="400" height="400" loading="lazy"><p>{u['wechat_hint']}</p></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div><button class="back-to-top icon-button enhanced" type="button" aria-label="{u['top']}" hidden>{icon('arrow')}</button>
 </body></html>
 '''
     with (ROOT / 'frontend' / filename).open('w', encoding='utf-8', newline='\n') as output:
-        output.write(page)
+        output.write(re.sub(r'(?m)^[ \t]+$', '', page))
     print(f'Built {filename}: {len(d["publications"])} publications; updated {DATA["updated"]}')
 
+
+def validate_catalogue():
+    fields = ('id', 'doi', 'title', 'authors', 'full_authors', 'corresponding',
+              'journal', 'year', 'volume', 'issue', 'page', 'topic', 'sort_date', 'url')
+
+    def records(lang):
+        papers = DATA['languages'][lang]['publications']
+        result = {p['doi']: tuple(p.get(key) for key in fields) for p in papers}
+        if len(papers) != len(result) or len({p['id'] for p in papers}) != len(papers):
+            raise ValueError(f'Duplicate DOI or publication ID in {lang}')
+        if any(p['url'] != 'https://doi.org/' + p['doi'] for p in papers):
+            raise ValueError(f'Incorrect DOI link in {lang}')
+        return result
+
+    catalogue = records('en')
+    if catalogue != records('zh') or DATA['pdf_links'].keys() - catalogue.keys():
+        raise ValueError('Inconsistent bilingual publication data or PDF links')
+
+    for doi, link in DATA['pdf_links'].items():
+        if not link['url'].startswith('https://') or link['type'] not in UI['en']['external']:
+            raise ValueError(f'Invalid external PDF link for {doi}')
+
+
+def validate_files():
+    frontend = ROOT / 'frontend'
+    for name in ASSETS:
+        if not (frontend / name).is_file():
+            raise FileNotFoundError(f'Missing site asset: {name}')
+    for path in frontend.rglob('*'):
+        if path.suffix.lower() == '.pdf' and path != frontend / 'JunjieHu_CV.pdf':
+            raise ValueError(f'Unexpected PDF in the public site: {path.name}')
+
+
 if __name__ == '__main__':
+    validate_catalogue()
+    validate_files()
     build('en')
     build('zh')

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-23",
   "languages": {
     "en": {
       "affiliation_html": "First-year Ph.D. student · <a href=\"https://www.civil.tsinghua.edu.cn/ceen/\" rel=\"noopener\" target=\"_blank\">Department of Civil Engineering, Tsinghua University</a>",
@@ -14,7 +14,8 @@
       ],
       "publications": [
         {
-          "id": 17, "sort_date": "2027-01-01",
+          "id": 17,
+          "sort_date": "2027-01-01",
           "topic": 1,
           "title": "Rethinking road-network spatial dependencies for cross-city crash-risk prediction",
           "authors": "Hu, J., Bai, J., Hu, C., Gao, D., Lee, J. J., & Li, R.",
@@ -26,11 +27,15 @@
           "page": "106193",
           "contribution_html": "",
           "image": "",
-          "pdf_url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7171336&mirid=1&type=2",
-          "pdf_label": "SSRN preprint PDF"
+          "verification": {
+            "source": "https://doi.org/10.1016/j.trc.2026.106193",
+            "level": "User-verified bibliographic details"
+          },
+          "full_authors": "Junjie Hu, Jun Bai, Cheng Hu, Dongsheng Gao, Jaeyoung Jay Lee, Ruimin Li"
         },
         {
-          "id": 18, "sort_date": "2026-05-15",
+          "id": 18,
+          "sort_date": "2026-05-15",
           "topic": 3,
           "title": "Decentralized signal predictive control with real-time detection-based vehicle trajectory data",
           "authors": "Lin, S., Zheng, C., Hu, J., Ma, W., & Li, R.",
@@ -40,8 +45,12 @@
           "doi": "10.1080/15472450.2026.2669483",
           "contribution_html": "",
           "image": "",
-          "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/15472450.2026.2669483",
-          "pdf_label": "Publisher PDF (access may be required)"
+          "status": "Published online 15 May 2026",
+          "verification": {
+            "source": "https://doi.org/10.1080/15472450.2026.2669483",
+            "level": "User-verified bibliographic details"
+          },
+          "full_authors": "Shichao Lin, Chenhao Zheng, Junjie Hu, Wenxin Ma, Ruimin Li"
         },
         {
           "id": 1,
@@ -454,26 +463,28 @@
           "image_alt": "BRACE · crash severity — abstract-based schematic",
           "caption": "Research schematic prepared from the published abstract; not an original figure. ",
           "topic": 1,
-          "title": "BRACE: Boundary-guided, rule-constrained counterfactual augmentation for crash-severity prediction",
+          "title": "BRACE: Boundary-guided and rule-constrained augmentation with counterfactual examples for crash-severity prediction",
           "authors": "Hu, J., & Gao, D.",
-          "year": 2026,
+          "year": 2027,
           "journal": "Reliability Engineering & System Safety",
           "doi": "10.1016/j.ress.2026.113793",
           "url": "https://doi.org/10.1016/j.ress.2026.113793",
           "doi_label": "doi:10.1016/j.ress.2026.113793",
-          "volume": "",
+          "volume": "279",
           "issue": "",
           "page": "113793",
           "verification": {
-            "checked": "2026-11-12",
-            "source": "https://api.crossref.org/works/10.1016/j.ress.2026.113793",
-            "level": "publisher-deposited metadata"
+            "checked": "2026-12-23",
+            "source": "https://doi.org/10.1016/j.ress.2026.113793",
+            "level": "Publisher PDF, first page. Replaces 2026 pre-proof record.",
+            "previous_title": "BRACE: Boundary-guided, rule-constrained counterfactual augmentation for crash-severity prediction"
           },
-          "status": "Journal pre-proof · Online 7 Nov 2026",
+          "status": "Online 7 November 2026 · 2027 issue",
           "contribution_html": "BRACE generates sparse, coding-consistent counterfactual crash records and discounts their weight during retraining. Evaluation on five California counties supports improved F1 most clearly against SMOTEN and TVAE; model-response analyses describe predictive associations rather than causal effects.",
           "figure_kind": "schematic",
           "figure_source": "https://doi.org/10.1016/j.ress.2026.113793",
-          "sort_date": "2026-11-07"
+          "sort_date": "2026-11-07",
+          "corresponding": true
         }
       ]
     },
@@ -490,7 +501,8 @@
       ],
       "publications": [
         {
-          "id": 17, "sort_date": "2027-01-01",
+          "id": 17,
+          "sort_date": "2027-01-01",
           "topic": 1,
           "title": "Rethinking road-network spatial dependencies for cross-city crash-risk prediction",
           "authors": "Hu, J., Bai, J., Hu, C., Gao, D., Lee, J. J., & Li, R.",
@@ -502,11 +514,15 @@
           "page": "106193",
           "contribution_html": "",
           "image": "",
-          "pdf_url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7171336&mirid=1&type=2",
-          "pdf_label": "SSRN preprint PDF"
+          "verification": {
+            "source": "https://doi.org/10.1016/j.trc.2026.106193",
+            "level": "User-verified bibliographic details"
+          },
+          "full_authors": "Junjie Hu, Jun Bai, Cheng Hu, Dongsheng Gao, Jaeyoung Jay Lee, Ruimin Li"
         },
         {
-          "id": 18, "sort_date": "2026-05-15",
+          "id": 18,
+          "sort_date": "2026-05-15",
           "topic": 3,
           "title": "Decentralized signal predictive control with real-time detection-based vehicle trajectory data",
           "authors": "Lin, S., Zheng, C., Hu, J., Ma, W., & Li, R.",
@@ -516,8 +532,12 @@
           "doi": "10.1080/15472450.2026.2669483",
           "contribution_html": "",
           "image": "",
-          "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/15472450.2026.2669483",
-          "pdf_label": "Publisher PDF (access may be required)"
+          "status": "2026年5月15日在线发表",
+          "verification": {
+            "source": "https://doi.org/10.1080/15472450.2026.2669483",
+            "level": "User-verified bibliographic details"
+          },
+          "full_authors": "Shichao Lin, Chenhao Zheng, Junjie Hu, Wenxin Ma, Ruimin Li"
         },
         {
           "id": 1,
@@ -930,29 +950,53 @@
           "image_alt": "BRACE · 事故严重程度——依据摘要绘制的示意图",
           "caption": "依据已发表摘要整理绘制的研究示意图，非论文原图。",
           "topic": 1,
-          "title": "BRACE: Boundary-guided, rule-constrained counterfactual augmentation for crash-severity prediction",
+          "title": "BRACE: Boundary-guided and rule-constrained augmentation with counterfactual examples for crash-severity prediction",
           "authors": "Hu, J., & Gao, D.",
-          "year": 2026,
+          "year": 2027,
           "journal": "Reliability Engineering & System Safety",
           "doi": "10.1016/j.ress.2026.113793",
           "url": "https://doi.org/10.1016/j.ress.2026.113793",
           "doi_label": "doi:10.1016/j.ress.2026.113793",
-          "volume": "",
+          "volume": "279",
           "issue": "",
           "page": "113793",
           "verification": {
-            "checked": "2026-11-12",
-            "source": "https://api.crossref.org/works/10.1016/j.ress.2026.113793",
-            "level": "publisher-deposited metadata"
+            "checked": "2026-12-23",
+            "source": "https://doi.org/10.1016/j.ress.2026.113793",
+            "level": "Publisher PDF, first page. Replaces 2026 pre-proof record.",
+            "previous_title": "BRACE: Boundary-guided, rule-constrained counterfactual augmentation for crash-severity prediction"
           },
-          "status": "在线预发表 · 2026年11月7日",
+          "status": "2026年11月7日在线发表 · 2027 年卷期",
           "contribution_html": "BRACE 生成稀疏且符合编码规则的反事实事故记录，并在再训练中降低合成记录权重。五个加州县的数据评估显示，相对 SMOTEN 与 TVAE 的 F1 改善证据最明确；模型响应分析用于解释预测关联，不作因果效应解释。",
           "figure_kind": "schematic",
           "figure_source": "https://doi.org/10.1016/j.ress.2026.113793",
-          "sort_date": "2026-11-07"
+          "sort_date": "2026-11-07",
+          "corresponding": true
         }
       ]
     }
   },
-  "revision": "2026-11-28-r2"
+  "revision": "2026-12-23-public-r1",
+  "pdf_links": {
+    "10.1177/03611981261419011": {
+      "type": "publisher",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/03611981261419011"
+    },
+    "10.1080/15389588.2025.2571048": {
+      "type": "publisher",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/15389588.2025.2571048"
+    },
+    "10.1016/j.trc.2025.105341": {
+      "type": "author_site",
+      "url": "https://sunderlandaj-1130.github.io/files/hu2025trc.pdf"
+    },
+    "10.1016/j.trc.2026.106193": {
+      "type": "preprint",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7171336&mirid=1&type=2"
+    },
+    "10.1080/15472450.2026.2669483": {
+      "type": "publisher",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/15472450.2026.2669483"
+    }
+  }
 }

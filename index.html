@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junjie Hu · 胡俊杰</title>
+  <link rel="canonical" href="frontend/">
+  <script>
+    const home = new URL('frontend/', location.href);
+    if (location.protocol === 'file:') home.pathname += 'index.html';
+    home.search = location.search;
+    home.hash = location.hash;
+    location.replace(home.href);
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Junjie Hu · <span lang="zh-CN">胡俊杰</span></h1>
+    <p><a href="frontend/" hreflang="en">English homepage</a></p>
+    <p lang="zh-CN"><a href="frontend/index_cn.html" hreflang="zh-CN">中文主页</a></p>
+  </main>
+</body>
+</html>

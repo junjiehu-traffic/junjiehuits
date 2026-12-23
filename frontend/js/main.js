@@ -25,10 +25,20 @@ function setMenu(open) {
 }
 function closeMenu() { setMenu(false); }
 menuToggle.addEventListener('click', () => setMenu(menu.hidden));
-menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+menu.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  closeMenu();
+  const section = document.getElementById(link.hash.slice(1));
+  section.tabIndex = -1;
+  section.focus({preventScroll: true});
+});
+document.querySelector('.site-header').addEventListener('focusout', e => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeMenu();
+});
 document.addEventListener('click', e => { if (!e.target.closest('.site-header')) closeMenu(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); menuToggle.focus(); } });
-matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
 
 // Both editions use identical paper IDs, topic IDs and filter semantics.
 const papers = [...document.querySelectorAll('.paper')];
@@ -44,7 +54,7 @@ let topic = 'all';
 const normalize = text => text.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
 const index = publicationGroups.flatMap(group => {
   const area = group.element.querySelector('h3').textContent;
-  return group.papers.map(paper => ({paper, text: normalize([area, paper.textContent, paper.dataset.citation].join(' '))}));
+  return group.papers.map(paper => ({paper, text: normalize([area, paper.querySelector('.paper-authors').textContent, paper.querySelector('.detail-content')?.textContent, paper.dataset.citation].join(' '))}));
 });
 const languageLinks = [...document.querySelectorAll('.language-link')];
 function syncLanguageLinks() {
@@ -137,7 +147,9 @@ function showPaper(paper, trigger) {
   const body = paperDialog.querySelector('.dialog-body');
   body.replaceChildren();
   const title = document.createElement('h2');
+  title.lang = 'en';
   title.id = 'dialog-paper-title';
+  paperDialog.setAttribute('aria-labelledby', title.id);
   title.textContent = paper.querySelector('.paper-title').textContent;
   body.append(paper.querySelector('.paper-venue').cloneNode(true), title, paper.querySelector('.paper-authors').cloneNode(true));
   for (const selector of ['.paper-bibliographic', '.paper-status']) {
@@ -150,15 +162,26 @@ function showPaper(paper, trigger) {
   const overviewHeading = document.createElement('h3');
   overviewHeading.textContent = overview.querySelector('h5').textContent;
   overview.querySelector('h5').replaceWith(overviewHeading);
-  body.append(actions, overview);
+  body.append(actions);
+  body.append(overview);
   openDialog(paperDialog, trigger);
 }
 papers.forEach(paper => {
-  paper.querySelector('summary').addEventListener('click', event => { event.preventDefault(); showPaper(paper, event.currentTarget); });
-  paper.querySelector('.paper-thumbnail')?.addEventListener('click', event => { event.preventDefault(); showPaper(paper, event.currentTarget); });
+  const summary = paper.querySelector('summary');
+  if (summary && paperDialog.showModal) {
+    summary.setAttribute('aria-haspopup', 'dialog');
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      showPaper(paper, event.currentTarget);
+    });
+  }
   paper.querySelector('.copy-citation').addEventListener('click', event => copyCitation(paper, event.currentTarget));
 });
-document.querySelector('.wechat-link').addEventListener('click', event => { event.preventDefault(); openDialog(wechatDialog, event.currentTarget); });
+document.querySelector('.wechat-link').addEventListener('click', event => {
+  if (!wechatDialog.showModal) return;
+  event.preventDefault();
+  openDialog(wechatDialog, event.currentTarget);
+});
 let toastTimer;
 function toast(message) {
   const el = document.querySelector('#toast');
@@ -193,6 +216,7 @@ let scrolling = false;
 function updateScroll() {
   let active = sections[0];
   for (const section of sections) if (section.getBoundingClientRect().top < 180) active = section;
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = sections.at(-1);
   for (const anchor of anchors) {
     if (anchor.hash === `#${active.id}`) anchor.setAttribute('aria-current', 'location');
     else anchor.removeAttribute('aria-current');
@@ -201,4 +225,7 @@ function updateScroll() {
 }
 window.addEventListener('scroll', () => { if (!scrolling) { scrolling = true; requestAnimationFrame(updateScroll); } }, {passive:true});
 updateScroll();
-back.addEventListener('click', () => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
+back.addEventListener('click', () => {
+  document.querySelector('.wordmark').focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+});
