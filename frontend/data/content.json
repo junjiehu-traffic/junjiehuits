@@ -14,6 +14,36 @@
       ],
       "publications": [
         {
+          "id": 17, "sort_date": "2027-01-01",
+          "topic": 1,
+          "title": "Rethinking road-network spatial dependencies for cross-city crash-risk prediction",
+          "authors": "Hu, J., Bai, J., Hu, C., Gao, D., Lee, J. J., & Li, R.",
+          "year": 2027,
+          "journal": "Transportation Research Part C: Emerging Technologies",
+          "url": "https://doi.org/10.1016/j.trc.2026.106193",
+          "doi": "10.1016/j.trc.2026.106193",
+          "volume": "196",
+          "page": "106193",
+          "contribution_html": "",
+          "image": "",
+          "pdf_url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7171336&mirid=1&type=2",
+          "pdf_label": "SSRN preprint PDF"
+        },
+        {
+          "id": 18, "sort_date": "2026-05-15",
+          "topic": 3,
+          "title": "Decentralized signal predictive control with real-time detection-based vehicle trajectory data",
+          "authors": "Lin, S., Zheng, C., Hu, J., Ma, W., & Li, R.",
+          "year": 2026,
+          "journal": "Journal of Intelligent Transportation Systems",
+          "url": "https://doi.org/10.1080/15472450.2026.2669483",
+          "doi": "10.1080/15472450.2026.2669483",
+          "contribution_html": "",
+          "image": "",
+          "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/15472450.2026.2669483",
+          "pdf_label": "Publisher PDF (access may be required)"
+        },
+        {
           "id": 1,
           "topic": 0,
           "title": "Do traffic flow states follow Markov properties? A high-order spatiotemporal traffic state reconstruction approach for traffic prediction and imputation",
@@ -459,6 +489,36 @@
         "其他研究尝试"
       ],
       "publications": [
+        {
+          "id": 17, "sort_date": "2027-01-01",
+          "topic": 1,
+          "title": "Rethinking road-network spatial dependencies for cross-city crash-risk prediction",
+          "authors": "Hu, J., Bai, J., Hu, C., Gao, D., Lee, J. J., & Li, R.",
+          "year": 2027,
+          "journal": "Transportation Research Part C: Emerging Technologies",
+          "url": "https://doi.org/10.1016/j.trc.2026.106193",
+          "doi": "10.1016/j.trc.2026.106193",
+          "volume": "196",
+          "page": "106193",
+          "contribution_html": "",
+          "image": "",
+          "pdf_url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7171336&mirid=1&type=2",
+          "pdf_label": "SSRN preprint PDF"
+        },
+        {
+          "id": 18, "sort_date": "2026-05-15",
+          "topic": 3,
+          "title": "Decentralized signal predictive control with real-time detection-based vehicle trajectory data",
+          "authors": "Lin, S., Zheng, C., Hu, J., Ma, W., & Li, R.",
+          "year": 2026,
+          "journal": "Journal of Intelligent Transportation Systems",
+          "url": "https://doi.org/10.1080/15472450.2026.2669483",
+          "doi": "10.1080/15472450.2026.2669483",
+          "contribution_html": "",
+          "image": "",
+          "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/15472450.2026.2669483",
+          "pdf_label": "Publisher PDF (access may be required)"
+        },
         {
           "id": 1,
           "topic": 0,

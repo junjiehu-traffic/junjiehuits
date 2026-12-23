@@ -26,7 +26,7 @@ UI = {
         'result': 'Showing all {count} publications', 'empty': 'No publications match your filters.',
         'browse_papers': 'Browse publications', 'research_contents': 'Research areas', 'paper_count': '{count} publications',
         'order_note': 'Newest first within each research area.',
-        'note': '* Corresponding author. Years follow the journal issue. Online-first dates and abstract-based schematics are labeled.',
+        'note': '* Corresponding author. Years follow the journal issue. PDF availability may depend on publisher access.',
         'preview': 'Research overview', 'contribution': 'Research summary', 'figure': 'Research figure', 'original': 'Open full-size figure',
         'paper': 'Paper', 'cite': 'Copy citation', 'copied': 'Citation copied', 'copy_failed': 'Select and copy the citation below.',
         'honor_label': 'Selected · October 2026',
@@ -56,7 +56,7 @@ UI = {
         'result': '显示全部 {count} 篇论文', 'empty': '没有符合当前筛选条件的论文。',
         'browse_papers': '浏览研究论文', 'research_contents': '研究方向', 'paper_count': '{count} 篇论文',
         'order_note': '各研究方向内按发表年份倒序展示。',
-        'note': '* 表示通讯作者。年份按正式卷期列示。在线发表日期和根据摘要绘制的示意图均另行标注。',
+        'note': '* 表示通讯作者。年份按正式卷期列示。PDF 的获取可能受出版商访问权限限制。',
         'preview': '研究概览', 'contribution': '研究概述', 'figure': '研究图示', 'original': '查看完整图示',
         'paper': '论文链接', 'cite': '复制引用', 'copied': '引用已复制', 'copy_failed': '请选中并复制下方引用。',
         'honor_label': '2026年10月 · 入选',
@@ -104,7 +104,7 @@ def paper(p, u):
         authors = authors.replace('Hu, J.', '<strong>Hu, J.</strong>', 1)
     figure = ''
     thumbnail = ''
-    if p['image']:
+    if False:
         source = p.get('figure_source', '')
         source_link = f' <a href="{escape(source)}" target="_blank" rel="noopener">{"Source" if u["name"] == "Junjie Hu" else "来源"}</a>' if source.startswith('https:') else ''
         label = ('Research schematic' if u['name'] == 'Junjie Hu' else '研究示意图') if p.get('figure_kind') == 'schematic' else u['figure']
@@ -113,12 +113,15 @@ def paper(p, u):
         thumbnail_src = preview.as_posix() if (ROOT / 'frontend' / preview).is_file() else p['image']
         thumbnail = f'<a class="paper-thumbnail" href="{p["image"]}" data-preview="{p["id"]}" aria-label="{escape(p["title"])} · {label}"><img src="{thumbnail_src}" alt="{escape(p["image_alt"])}" loading="lazy" decoding="async"><span>{label} {icon("arrow")}</span></a>'
     link = f'<a href="{escape(p["url"])}" target="_blank" rel="noopener">{icon("link")}{u["paper"]}</a>' if p['url'] else ''
+    pdf_url = p.get('pdf_url') or (('https://www.tandfonline.com/doi/pdf/' + p.get('doi', '')) if p.get('doi', '').startswith('10.1080/') else ('https://journals.sagepub.com/doi/pdf/' + p.get('doi', '')) if p.get('doi', '').startswith('10.1177/') else ''); pdf_label = p.get('pdf_label') or ('Publisher PDF (access may be required)' if u['name'] == 'Junjie Hu' else '出版商 PDF（可能需要权限）'); link += f'<a href="{escape(pdf_url)}" target="_blank" rel="noopener">{escape(pdf_label)}</a>' if pdf_url else ''
     issue = p.get('issue', '')
     volume = p.get('volume', '') + ((f', {issue}' if issue.startswith('Part ') else f'({issue})') if issue else '')
     locator = ', '.join(x for x in [volume, p.get('page', '')] if x)
     bibliographic = f'<p class="paper-bibliographic">{escape(locator)}</p>' if locator else ''
     status = f'<p class="paper-status">{escape(p["status"])}</p>' if p.get('status') else ''
     citation = f'{p["authors"]} ({p["year"]}). {p["title"].rstrip(".")}. {p["journal"]}' + (f', {locator}' if locator else '') + f'. {p["url"]}'
+    summary_body = f"<h5>{u['contribution']}</h5><p>{p['contribution_html']}</p>" if p.get('contribution_html') else ''
+    details = f"""<details class="paper-details"><summary>{u['preview']} {icon('arrow')}</summary><div class="detail-content">{summary_body}{figure}</div></details>""" if summary_body else ''
     return f'''<article class="paper" id="paper-{p['id']}" data-topic="{p['topic']}" data-year="{p['year']}" data-citation="{escape(citation)}">
       <header class="paper-heading">
         <div class="paper-venue"><time datetime="{p['year']}">{p['year']}</time><span>{escape(p['journal'])}</span></div>
@@ -128,7 +131,7 @@ def paper(p, u):
         <p class="paper-authors">{authors}</p>
         {bibliographic}{status}
         <div class="paper-controls">
-          <details class="paper-details"><summary>{u['preview']} {icon('arrow')}</summary><div class="detail-content"><h5>{u['contribution']}</h5><p>{p['contribution_html']}</p>{figure}</div></details>
+          {details}
           <div class="paper-actions">{link}<button class="copy-citation enhanced" type="button">{icon('copy')}{u['cite']}</button></div>
         </div>
       </div>{thumbnail}</article>'''
@@ -157,7 +160,7 @@ def build(lang):
         </section>''')
     pubs = ''.join(groups)
     honors = d['honors_html'].replace('<h3>Scholarships</h3>', '<h3>Scholarships &amp; distinctions</h3>').replace('<h3>奖学金</h3>', '<h3>奖学金与综合荣誉</h3>')
-    person = {'@context':'https://schema.org','@type':'Person','name':'Junjie Hu','alternateName':'胡俊杰','url':BASE,'image':BASE+'profile-anime.png','jobTitle':'Ph.D. Student','affiliation':{'@type':'CollegeOrUniversity','name':'Tsinghua University'},'sameAs':['https://scholar.google.com/citations?user=2Irk2E4AAAAJ','https://github.com/junjiehu-traffic']}
+    person = {'@context':'https://schema.org','@type':'Person','name':'Junjie Hu','alternateName':'胡俊杰','url':BASE,'image':BASE+'profile-anime.png','jobTitle':'Ph.D. Student','affiliation':{'@type':'CollegeOrUniversity','name':'Tsinghua University'},'sameAs':['https://scholar.google.com/citations?user=inxYJLEAAAAJ','https://github.com/junjiehu-traffic']}
     page = f'''<!DOCTYPE html>
 <html lang="{html_lang}">
 <head>
@@ -203,7 +206,7 @@ def build(lang):
         <a class="cv-link" href="JunjieHu_CV.pdf" target="_blank" rel="noopener">{icon('file')}{u['cv']}</a>
       </div>
       <div class="social-links">
-        <a href="https://scholar.google.com/citations?hl={'en' if lang == 'en' else 'zh-CN'}&amp;user=2Irk2E4AAAAJ" target="_blank" rel="noopener">{icon('scholar')}{u['scholar']}</a>
+        <a href="https://scholar.google.com/citations?hl={'en' if lang == 'en' else 'zh-CN'}&amp;user=inxYJLEAAAAJ" target="_blank" rel="noopener">{icon('scholar')}{u['scholar']}</a>
         <a href="https://github.com/junjiehu-traffic" target="_blank" rel="noopener">{icon('github')}GitHub</a>
         <a href="mailto:junjiehuits@gmail.com">{icon('mail')}{u['email']}</a>
         <a href="wechat.jpg" class="wechat-link">{icon('chat')}{u['wechat']}</a>

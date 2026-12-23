@@ -550,3 +550,4 @@ dialog::backdrop { background: rgba(18,25,39,.6); backdrop-filter: blur(4px); }
   .paper, .exp-entry, .research-item { break-inside: avoid; }
   .section-heading, .paper-heading { break-after: avoid; }
 }
+.paper { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "body"; } @media screen { .paper { gap: 8px; padding: 22px clamp(18px, 2.5vw, 28px); margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); } .paper:hover, .paper:focus-within { border-color: var(--accent); } .paper-actions { flex-wrap: wrap; } }
