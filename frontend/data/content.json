@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "languages": {
     "en": {
       "affiliation_html": "First-year Ph.D. student · <a href=\"https://www.civil.tsinghua.edu.cn/ceen/\" rel=\"noopener\" target=\"_blank\">Department of Civil Engineering, Tsinghua University</a>",
@@ -976,7 +976,7 @@
       ]
     }
   },
-  "revision": "2026-12-23-public-r2",
+  "revision": "2026-12-24-public-r1",
   "pdf_links": {
     "10.1177/03611981261419011": {
       "type": "publisher",

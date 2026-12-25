@@ -252,21 +252,24 @@ html[lang=zh-CN] .exp-heading, html[lang=zh-CN] .honor-group h3 { font-weight: 5
 html[lang=zh-CN] .honor-group li { font-size: 16px; }
 .honor-note { color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; }
 
-/* 吞波者 */
-.project { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 14px clamp(28px, 4vw, 60px); align-items: center; }
+/* 个人尝试 */
+.project + .project { margin-top: clamp(56px, 7vw, 100px); }
+.project { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 14px clamp(28px, 4vw, 60px); align-items: start; }
 .project-shot { position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--surface); }
 .project-shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .project-shot:hover img { transform: scale(1.018); }
 .project h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 13px; font: 600 clamp(28px, 2.6vw, 38px)/1.25 var(--display); letter-spacing: -.015em; }
 html[lang=zh-CN] .project h3 { font-weight: 500; letter-spacing: .02em; }
 .project h3 span { font: 500 18px/1.5 var(--sans); color: var(--muted); letter-spacing: 0; }
+/* 文字栏跨两行，篇幅再长也与封面顶端对齐 */
+.project-info { grid-column: 2; grid-row: 1 / span 2; }
 .project-info p { color: var(--secondary); margin-top: 12px; text-wrap: pretty; }
 .project-action { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-#game-help { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 16px; }
+#projects .project-help { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 16px; }
 .project-stills { grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; }
 .project-stills img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; }
 .project-stills li { color: var(--muted); font-size: 14px; line-height: 1.5; }
-.project-stills img { margin-bottom: 6px; }
+.project-stills img { margin-bottom: 6px; outline: 1px solid color-mix(in srgb, var(--ink) 11%, transparent); outline-offset: -1px; }
 
 /* 联系与页脚 */
 main > .contact-section { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 18px 40px; margin-bottom: clamp(48px, 6vw, 84px); }
@@ -322,7 +325,7 @@ dialog::backdrop { background: rgba(12,24,36,.58); }
   .archive-section .section-heading { margin-bottom: 18px; }
   .project { grid-template-columns: minmax(0, 1fr); }
   .project-stills { order: 1; }
-  .project-info { order: 2; margin-top: 8px; }
+  .project-info { grid-column: 1; grid-row: auto; order: 2; margin-top: 8px; }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 72px; }
@@ -386,7 +389,7 @@ dialog::backdrop { background: rgba(12,24,36,.58); }
 @media print {
   :root, :root[data-theme=dark] { color-scheme: light; --bg: #fff; --paper: #fff; --surface: #f6f6f6; --ink: #111; --secondary: #333; --muted: #555; --line: #ddd; --accent: #0b4db3; }
   body { font-size: 10pt; }
-  .site-header, .wave, .area-figure, .hero-links, .publication-tools, .publication-note, .paper-controls, .group-return, .project-stills, .project-action, #game-help, dialog, .contact-section, #toast, .back-to-top { display: none !important; }
+  .site-header, .wave, .area-figure, .hero-links, .publication-tools, .publication-note, .paper-controls, .group-return, .project-stills, .project-action, .project-help, dialog, .contact-section, #toast, .back-to-top { display: none !important; }
   .wrap, main > section:not(.profile-hero), footer > div { max-width: none; padding-inline: 0; }
   .hero-top { grid-template-columns: 1fr 90px; padding-block: 0; }
   .profile-hero h1 { font-size: 28pt; }

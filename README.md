@@ -21,9 +21,18 @@ python -m http.server 8765 --directory frontend
 - 样式：frontend/css/style.css；交互：frontend/js/main.js；首屏时空图：frontend/js/waves.js。
 - 字体：frontend/fonts。中文标题字体只收录了现有标题用字，新增标题里的生字会自动改用系统字体。
 - 吞波者：frontend/projects/jam-absorber/index.html（中文）与 index_en.html（英文），各为一个可离线运行的文件，更新时直接覆盖。
+- 深圳事故地震学：frontend/projects/crash-seismology/index.html（中文）与 index_en.html（英文），同样各为一个可离线运行的文件。
+- 新增个人尝试：在 frontend/projects/ 下建目录，再在 scripts/build.py 的 PROJECTS 与两种语言的 project_items 里各加一项，顺序一致。
 - 肖像和大幅论文图示的列表预览位于 `frontend/images/previews/`。同名论文缩略图使用 JPG，研究概览从论文数据指定的原图路径读取。
 - 修改内容后运行 python scripts/build.py，同时重新生成两种语言的静态 HTML。
 - 保留 frontend 路径，以兼容现有公开 URL。发布时将完整文件树提交至原仓库 main 分支，继续使用其现有 GitHub Pages 配置。
+
+## 2026-12-24 更新
+
+- “个人尝试”新增《深圳事故地震学》中英文版，版式与吞波者一致：封面、说明、两个语言入口和三张小图。
+- 与原文件相比，主页副本去掉了“基础统计”入口及隐私说明里对应的一条，因为它指向的《深圳交通事故分析平台.html》没有随本站发布；另补了页面图标与分享信息。数据和其余内容未改动。
+- 项目页只含加过随机数的汇总表，不含原始事故记录。底图为 OpenStreetMap，封面保留了署名。
+- 标题字体补入“深圳事故地震学”所需的字。
 
 ## 2026-12-23 改版
 

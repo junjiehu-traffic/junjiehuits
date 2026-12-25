@@ -19,19 +19,44 @@ ASSETS = (
     'projects/jam-absorber/index.html', 'projects/jam-absorber/index_en.html', 'projects/jam-absorber/preview.jpg',
     'projects/jam-absorber/still-aerial.jpg', 'projects/jam-absorber/still-dusk.jpg',
     'projects/jam-absorber/still-cabin.jpg', 'projects/jam-absorber/still-cabin-en.jpg',
+    'projects/crash-seismology/index.html', 'projects/crash-seismology/index_en.html',
+    'projects/crash-seismology/preview.jpg', 'projects/crash-seismology/preview-en.jpg',
+    'projects/crash-seismology/still-record.jpg', 'projects/crash-seismology/still-record-en.jpg',
+    'projects/crash-seismology/still-risk.jpg', 'projects/crash-seismology/still-risk-en.jpg',
+    'projects/crash-seismology/still-causes.jpg', 'projects/crash-seismology/still-causes-en.jpg',
+)
+# 个人尝试：封面与三张小图，按语言列出文件名（不含扩展名）。文字在 UI 字典的 project_items 里，顺序一致。
+PROJECTS = (
+    {'dir': 'jam-absorber',
+     'en': ('preview', 'still-aerial', 'still-dusk', 'still-cabin-en'),
+     'zh': ('preview', 'still-aerial', 'still-dusk', 'still-cabin')},
+    {'dir': 'crash-seismology',
+     'en': ('preview-en', 'still-record-en', 'still-risk-en', 'still-causes-en'),
+     'zh': ('preview', 'still-record', 'still-risk', 'still-causes')},
 )
 UI = {
     'en': {
         'name': 'Junjie Hu', 'other': '胡俊杰', 'title': 'Junjie Hu | Transportation Research · Tsinghua University',
         'about': 'About', 'news': 'News', 'research': 'Research', 'publications': 'Publications', 'experience': 'Experience', 'honors': 'Honors',
         'projects': 'Personal projects', 'project_nav': 'Projects',
-        'project_title': 'Jam Absorber', 'project_alt': 'A blue car follows traffic along an elevated city road in Jam Absorber.',
-        'project_body': 'What happens if you slow down before reaching a traffic jam? Drive the blue car, then compare the traffic behind you with a simulation in which you never intervened.',
-        'project_more': 'It has 12 traffic scenarios, plus an open lab and batch runs whose data you can export.',
-        'launch': 'Try Jam Absorber', 'other_game': '中文版',
-        'project_help': 'On a computer, hold W to accelerate, S to brake, and press A or D to change lanes. Phones and tablets get on-screen pedals.',
-        'stills': ['Aerial view', 'Evening rush', 'From the driver’s seat'],
-        'still_alts': ['Aerial view of the ring road, with cars queuing on the left side of the curve.', 'The blue car at dusk among evening traffic.', 'Driver’s view with mirrors, speed display and a live map of the ring road.'],
+        'project_items': [
+            {'title': 'Jam Absorber', 'alias': '吞波者 12.0',
+             'body': ['What happens if you slow down before reaching a traffic jam? Drive the blue car, then compare the traffic behind you with a simulation in which you never intervened.',
+                      'It has 12 traffic scenarios, plus an open lab and batch runs whose data you can export.'],
+             'launch': 'Try Jam Absorber', 'other': '中文版',
+             'help': 'On a computer, hold W to accelerate, S to brake, and press A or D to change lanes. Phones and tablets get on-screen pedals.',
+             'stills': [('Aerial view', 'Aerial view of the ring road, with cars queuing on the left side of the curve.'),
+                        ('Evening rush', 'The blue car at dusk among evening traffic.'),
+                        ('From the driver’s seat', 'Driver’s view with mirrors, speed display and a live map of the ring road.')]},
+            {'title': 'Shenzhen Crash Seismology', 'alias': '深圳事故地震学',
+             'body': ['After one crash, is another likely on the same stretch of road? This project borrows the way seismologists read aftershocks to look again at 237,000 road crashes in Shenzhen from 2014 to 2016.',
+                      'On expressways, the same kilometre is still 8 times as risky as usual 20 to 30 minutes after a crash. A watch desk marks the segments to guard in the next hour, and the method was tested on crashes from 2016.'],
+             'launch': 'Open Crash Seismology', 'other': '中文版',
+             'help': 'On the watch desk, change the time and weather or place a crash on the map, then watch the risk fade. The page holds only grouped counts with random noise added, never original crash records.',
+             'stills': [('Three-year record', 'Weekly traces for 2014, with magenta peaks where crashes ran well above the usual level.'),
+                        ('Risk after a crash', 'Heat map of crash risk by distance and time after a crash, darkest at the crash site.'),
+                        ('What drives each road’s crashes', 'Stacked bars splitting each expressway’s crashes into aftershocks, rain, holidays, pile-ups and the everyday base.')]},
+        ],
         'wave_label': 'Time–space diagram of cars in one lane, computed with a car-following model. One car brakes hard and a stop-and-go wave travels backwards through the traffic behind it.',
         'wave_x': 'Right: time, 3 min', 'wave_y': 'Up: direction of travel, 1 km',
         'wave_text': 'Each line is one car, and red is where it almost stops. One hard brake sends a wave back through everyone behind. Let the blue car, seven back, ease off early, or click anywhere to brake another car.',
@@ -68,13 +93,24 @@ UI = {
         'name': '胡俊杰', 'other': 'Junjie Hu', 'title': '胡俊杰 | 交通运输研究 · 清华大学',
         'about': '关于', 'news': '动态', 'research': '研究', 'publications': '论文', 'experience': '经历', 'honors': '荣誉',
         'projects': '个人尝试', 'project_nav': '个人尝试',
-        'project_title': '吞波者', 'project_alt': '吞波者画面，蓝色小车跟随车流行驶在城市高架上。',
-        'project_body': '前车急刹，如果你提前减速，堵车还会往后传吗？试着驾驶蓝色小车，再和没有干预的车流对比，看看后面的车少停了多久。',
-        'project_more': '内有 12 个交通场景，也能自由调参、做批量实验并导出数据。',
-        'launch': '体验吞波者', 'other_game': 'English version',
-        'project_help': '电脑上按住 W 加速、S 减速，A 和 D 换道；手机和平板用屏幕上的踏板。',
-        'stills': ['航拍', '晚高峰', '驾驶座视角'],
-        'still_alts': ['环形高架的航拍画面，车辆沿弯道行驶。', '傍晚车流中的蓝色小车。', '驾驶座视角，可见后视镜、车速表和环路实时地图。'],
+        'project_items': [
+            {'title': '吞波者', 'alias': 'Jam Absorber 12.0',
+             'body': ['前车急刹，如果你提前减速，堵车还会往后传吗？试着驾驶蓝色小车，再和没有干预的车流对比，看看后面的车少停了多久。',
+                      '内有 12 个交通场景，也能自由调参、做批量实验并导出数据。'],
+             'launch': '体验吞波者', 'other': 'English version',
+             'help': '电脑上按住 W 加速、S 减速，A 和 D 换道；手机和平板用屏幕上的踏板。',
+             'stills': [('航拍', '环形高架的航拍画面，车辆沿弯道行驶。'),
+                        ('晚高峰', '傍晚车流中的蓝色小车。'),
+                        ('驾驶座视角', '驾驶座视角，可见后视镜、车速表和环路实时地图。')]},
+            {'title': '深圳事故地震学', 'alias': 'Shenzhen Crash Seismology',
+             'body': ['一起事故之后，同一路段会不会很快再出一起？这个项目借用地震学看余震的方法，重读深圳 2014–2016 年的 23.7 万起交通事故。',
+                      '高速和快速路上出事故 20–30 分钟后，同一公里的风险仍是平时的 8 倍。预警台会标出接下来一小时最该守的路段，方法用 2016 年的事故检验过。'],
+             'launch': '打开事故地震学', 'other': 'English version',
+             'help': '在预警台改钟点和天气，或在地图上放一起事故，看风险怎样消退。页面只有加过随机数的汇总数据，不含原始事故记录。',
+             'stills': [('三年事故记录', '2014 年逐周事故记录线，事故明显偏多的时段向上跳起并染成洋红。'),
+                        ('事故后的风险', '事故后不同时间、不同距离的风险热图，事故点颜色最深。'),
+                        ('每条路的事故来源', '堆叠条形图，把每条高速的事故拆成余震、雨天、假期、连环登记和平时基数。')]},
+        ],
         'wave_label': '用跟驰模型算出的一条车道的时空图。一辆车急刹后，停车波沿后方车流向后传播。',
         'wave_x': '向右：时间，3 分钟', 'wave_y': '向上：行驶方向，1 公里',
         'wave_text': '每条线是一辆车，红色处几乎停住。只是一脚急刹，停车波就会一路向后传。再试试让后面第七辆的蓝车提前减速。点图中任意位置，可以换一辆车急刹。',
@@ -168,6 +204,29 @@ def paper(p, u):
         </div>
       </div></article>'''
 
+def project(meta, item, u, lang):
+    folder = f'projects/{meta["dir"]}'
+    # The hash fixes the interface language even if the visitor switched it last time.
+    zh, en = f'{folder}/index.html#zh', f'{folder}/index_en.html#en'
+    page, other = (en, zh) if lang == 'en' else (zh, en)
+    cover, *shots = meta[lang]
+    key = meta['dir']
+    stills = ''.join(f'<li><img src="{folder}/{name}.jpg?v={DATA["revision"]}" alt="{escape(alt)}" width="800" height="450" loading="lazy" decoding="async">{label}</li>' for name, (label, alt) in zip(shots, item['stills'], strict=True))
+    body = ''.join(f'<p>{text}</p>' for text in item['body'])
+    return f'''<article class="project" id="project-{key}">
+      <a class="project-shot" href="{page}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{folder}/{cover}.jpg?v={DATA['revision']}" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+      <div class="project-info">
+        <h3>{item['title']} <span lang="{u['lang_code']}">{item['alias']}</span></h3>
+        {body}
+        <div class="project-action">
+          <a class="button primary" href="{page}" target="_blank" rel="noopener" aria-describedby="help-{key}">{item['launch']}{icon('link')}<span class="sr-only"> ({u['new_tab']})</span></a>
+          <a class="button" href="{other}" hreflang="{u['lang_code']}" lang="{u['lang_code']}" target="_blank" rel="noopener">{item['other']}</a>
+        </div>
+        <p class="project-help" id="help-{key}">{item['help']}</p>
+      </div>
+      <ul class="project-stills">{stills}</ul>
+    </article>'''
+
 def build(lang):
     u, d = UI[lang], DATA['languages'][lang]
     html_lang, filename = ('en', 'index.html') if lang == 'en' else ('zh-CN', 'index_cn.html')
@@ -193,11 +252,7 @@ def build(lang):
         </section>''')
     pubs = ''.join(groups)
     honors = d['honors_html'].replace('<h3>Scholarships</h3>', '<h3>Scholarships &amp; distinctions</h3>').replace('<h3>奖学金</h3>', '<h3>奖学金与综合荣誉</h3>')
-    # The hash fixes the interface language even if the visitor switched it last time.
-    game_zh, game_en = 'projects/jam-absorber/index.html#zh', 'projects/jam-absorber/index_en.html#en'
-    game, other_game = (game_en, game_zh) if lang == 'en' else (game_zh, game_en)
-    shots = ('still-aerial', 'still-dusk', 'still-cabin-en' if lang == 'en' else 'still-cabin')
-    stills = ''.join(f'<li><img src="projects/jam-absorber/{name}.jpg" alt="{alt}" width="800" height="450" loading="lazy" decoding="async">{label}</li>' for name, label, alt in zip(shots, u['stills'], u['still_alts']))
+    projects = ''.join(project(meta, item, u, lang) for meta, item in zip(PROJECTS, u['project_items'], strict=True))
     person = {'@context':'https://schema.org','@type':'Person','name':'Junjie Hu','alternateName':'胡俊杰','url':BASE,'image':BASE+'profile-anime.png','jobTitle':'Ph.D. Student','affiliation':{'@type':'CollegeOrUniversity','name':'Tsinghua University'},'sameAs':[SCHOLAR,'https://github.com/junjiehu-traffic']}
     page = f'''<!DOCTYPE html>
 <html lang="{html_lang}">
@@ -259,7 +314,7 @@ def build(lang):
       <div class="wave-plot" role="img" aria-label="{u['wave_label']}"><canvas class="wave-base"></canvas><canvas class="wave-over"></canvas><span class="wave-axis y">{u['wave_y']}</span><span class="wave-axis x">{u['wave_x']}</span><span class="wave-readout" hidden></span></div>
       <figcaption class="wrap wave-bar">
         <p class="wave-text">{u['wave_text']}</p>
-        <div class="wave-modes" role="group" aria-label="{u['project_title']}"><button type="button" data-wave="none" aria-pressed="true">{u['wave_modes'][0]}</button><button type="button" data-wave="ease" aria-pressed="false">{u['wave_modes'][1]}</button></div>
+        <div class="wave-modes" role="group" aria-label="{u['project_items'][0]['title']}"><button type="button" data-wave="none" aria-pressed="true">{u['wave_modes'][0]}</button><button type="button" data-wave="ease" aria-pressed="false">{u['wave_modes'][1]}</button></div>
         <p class="wave-result" role="status"><b></b>{u['wave_result']}</p>
       </figcaption>
     </figure>
@@ -289,19 +344,7 @@ def build(lang):
   <section id="experience" class="archive-section" aria-labelledby="heading-experience">{heading('experience',u)}<div class="experience-list">{d['experience_html']}</div></section>
   <section id="honors" class="archive-section" aria-labelledby="heading-honors">{heading('honors',u)}<div class="honors-grid">{honors}</div></section>
   <section id="projects" aria-labelledby="heading-projects">{heading('projects',u)}
-    <article class="project">
-      <a class="project-shot" href="{game}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="projects/jam-absorber/preview.jpg?v={DATA['revision']}" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-      <div class="project-info">
-        <h3>{u['project_title']} <span lang="{u['lang_code']}">{'吞波者' if lang == 'en' else 'Jam Absorber'} 12.0</span></h3>
-        <p>{u['project_body']}</p><p>{u['project_more']}</p>
-        <div class="project-action">
-          <a class="button primary" href="{game}" target="_blank" rel="noopener" aria-describedby="game-help">{u['launch']}{icon('link')}<span class="sr-only"> ({u['new_tab']})</span></a>
-          <a class="button" href="{other_game}" hreflang="{u['lang_code']}" lang="{u['lang_code']}" target="_blank" rel="noopener">{u['other_game']}</a>
-        </div>
-        <p id="game-help">{u['project_help']}</p>
-      </div>
-      <ul class="project-stills">{stills}</ul>
-    </article>
+    {projects}
   </section>
   <section class="contact-section" aria-labelledby="contact-title"><div><h2 id="contact-title">{u['contact']}</h2><p>{u['contact_text']}</p></div><a href="mailto:junjiehuits@gmail.com">junjiehuits@gmail.com</a></section>
 </main>
